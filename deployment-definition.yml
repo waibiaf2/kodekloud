@@ -1,0 +1,25 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: myapp-deployment
+  labels:
+    app: myapp
+    type: frontend
+  annotations:
+    kubernetes.io/change-cause: "update nginx image to 1.28"
+  
+spec:
+  template:
+    metadata:
+      name: myapp-pod
+      labels:
+        app: myapp
+        type: frontend
+    spec:
+      containers:
+        - name: nginx-controller
+          image: nginx:1.25.4
+  replicas: 4
+  selector:
+    matchLabels:
+      type: frontend
